@@ -1,0 +1,25 @@
+version: 0.2
+
+phases:
+
+  install:
+    commands:
+      - echo "Installing dependencies..."
+
+  pre_build:
+    commands:
+      - echo "Running pre-build checks..."
+      - chmod +x scripts/hello.sh
+
+  build:
+    commands:
+      - echo "Building application..."
+      - ./scripts/hello.sh
+
+  post_build:
+    commands:
+      - echo "Build completed successfully!"
+
+artifacts:
+  files:
+    - '**/*'
